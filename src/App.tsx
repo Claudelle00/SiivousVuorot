@@ -215,6 +215,7 @@ function handleReassign(shiftId: number, employeeId: number) {
       {/* Main */}
       <main className="flex-1 min-w-0 p-5 md:p-9">
 
+
         <header className="flex justify-between items-center mb-9">
           <div>
            
@@ -226,19 +227,22 @@ function handleReassign(shiftId: number, employeeId: number) {
             </p>
           </div>
 
-          <button 
-          onClick={() => setIsAddShiftOpen(true)}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl px-5 py-3 text-sm font-semibold transition"
-          >
-            + Lisää työvuoro
-          </button>
+          <div className="flex flex-col items-end gap-15">
+            <button
+              onClick={() => setIsLoggedIn(false)}
+              className="rounded-xl border border-green-200 px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+            >
+              Kirjaudu ulos
+            </button>
 
-          <button
-            onClick={() => setIsLoggedIn(false)}
-            className="rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
-          >
-            Kirjaudu ulos
-          </button>
+            <button
+              onClick={() => setIsAddShiftOpen(true)}
+              className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl px-5 py-3 text-sm font-semibold transition"
+            >
+              + Lisää työvuoro
+            </button>
+          </div>
+
         </header>
 
         {isAddShiftOpen && (
