@@ -30,10 +30,11 @@ const employees = [
 function App() {
 
   const [isAddShiftOpen, setIsAddShiftOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [shifts, setShifts] = useState<Shift[]>(() => {
   const savedShifts = localStorage.getItem("siivousvuoro-shifts");
-
- 
 
   if (savedShifts) {
     return JSON.parse(savedShifts) as Shift[];
@@ -93,7 +94,85 @@ function handleReassign(shiftId: number, employeeId: number) {
     )
   );
 }
-  
+{/* Log in*/}
+  function handleLogin(e: React.FormEvent) {
+    e.preventDefault();
+
+    if (username === "admin" && password === "siivous123") {
+      setIsLoggedIn(true);
+    } else {
+      alert("Väärä käyttäjätunnus tai salasana.");
+    }
+  }
+
+  if (!isLoggedIn) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#f8faf9] p-5">
+        <form
+          onSubmit={handleLogin}
+          className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm border border-gray-100"
+        >
+          <div className="mb-6 text-center">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-600 text-2xl font-bold text-white">
+              S
+            </div>
+
+            <h1 className="text-2xl font-bold text-gray-900">
+              SiivousVuoro
+            </h1>
+
+            <p className="mt-2 text-sm text-gray-500">
+              Kirjaudu sisään työnjohdon järjestelmään
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            <div>
+              <label className="mb-1 block text-sm font-medium text-gray-700">
+                Käyttäjätunnus
+              </label>
+              <input
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-emerald-500"
+                placeholder="Käyttäjätunnus"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-sm font-medium text-gray-700">
+                Salasana
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-emerald-500"
+                placeholder="Salasana"
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full rounded-xl bg-emerald-600 px-4 py-3 font-semibold text-white transition hover:bg-emerald-700"
+            >
+              Kirjaudu sisään
+            </button>
+          </div>
+
+          <p className="mt-6 text-center text-xs text-blue-400">
+            Demo-tunnus: admin · Salasana: siivous123
+          </p>
+        </form>
+      </div>
+    );
+  }
+
+  {/* Main Site */}
+
   return (
     <div className="min-h-screen flex bg-[#f8faf9]">
 
@@ -152,6 +231,13 @@ function handleReassign(shiftId: number, employeeId: number) {
           className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl px-5 py-3 text-sm font-semibold transition"
           >
             + Lisää työvuoro
+          </button>
+
+          <button
+            onClick={() => setIsLoggedIn(false)}
+            className="rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+          >
+            Kirjaudu ulos
           </button>
         </header>
 
